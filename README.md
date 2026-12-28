@@ -1,17 +1,17 @@
-# flutter_application_1
+# EventStock AI
 
-A new Flutter project.
+**AI-Based Event Inventory Management and Demand Forecasting System**
 
-## Getting Started
+EventStock AI is a Flutter-based application designed to help event equipment suppliers manage inventory, customer bookings, and stock availability efficiently.
 
-This project is a starting point for a Flutter application.
+## Current Features
+- Splash Screen
+- Flutter application structure
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies
+- Flutter
+- Dart
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Project Team
+Developed as a Final Year Project (FYP).
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
