@@ -134,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 22),
 
-              // Password Label
+              // Password Labe
               const Text(
                 'Password',
                 style: TextStyle(
