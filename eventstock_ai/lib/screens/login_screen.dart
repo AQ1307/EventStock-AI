@@ -1,6 +1,5 @@
-
-// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -209,13 +208,22 @@ class _LoginScreenState extends State<LoginScreen> {
 
                 child: ElevatedButton(
                   onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(
-                        content: Text(
-                          'Login button clicked!',
+                    if (emailController.text.isNotEmpty &&
+                        passwordController.text.isNotEmpty) {
+
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(builder: (context) => const HomeShell()),
+                        
+                      );
+
+                    } else {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Please enter email and password'),
                         ),
-                      ),
-                    );
+                      );
+                    }
                   },
 
                   style: ElevatedButton.styleFrom(
