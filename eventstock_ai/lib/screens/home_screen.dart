@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'booking_screen.dart';
 
 class AppColors {
   static const navy = Color(0xFF172849);
@@ -23,6 +24,7 @@ TextStyle _text(double size,
         fontSize: size, fontWeight: weight, color: color, height: 1.25);
 
 /// Holds the bottom navigation and switches between tabs.
+
 class HomeShell extends StatefulWidget {
   const HomeShell({super.key});
 
@@ -48,14 +50,25 @@ class _HomeShellState extends State<HomeShell> {
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.light,
       child: Scaffold(
-        body: _index == 0
-            ? DashboardScreen(onNavigate: _goTo)
-            : Center(child: Text(_titles[_index], style: _text(22))),
-        bottomNavigationBar: BottomNav(current: _index, onTap: _goTo),
+        body: IndexedStack(
+          index: _index,
+          children: [
+            DashboardScreen(onNavigate: _goTo),
+            Center(child: Text(_titles[1], style: _text(22))),
+            const BookingsScreen(),
+            Center(child: Text(_titles[3], style: _text(22))),
+            Center(child: Text(_titles[4], style: _text(22))),
+          ],
+        ),
+        bottomNavigationBar: BottomNav(
+          current: _index,
+          onTap: _goTo,
+        ),
       ),
     );
   }
 }
+
 
 class DashboardScreen extends StatelessWidget {
   const DashboardScreen({super.key, required this.onNavigate});

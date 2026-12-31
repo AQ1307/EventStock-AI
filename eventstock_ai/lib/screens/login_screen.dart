@@ -17,6 +17,33 @@ class _LoginScreenState extends State<LoginScreen> {
 
   bool isPasswordHidden = true;
 
+  final String correctEmail = 'admin@equipzo.com';
+final String correctPassword = '123456';
+
+void login() {
+  String email = emailController.text.trim();
+  String password = passwordController.text;
+
+  if (email.isEmpty || password.isEmpty) {
+    showMessage('Please enter email and password');
+  } else if (email != correctEmail || password != correctPassword) {
+    showMessage('Invalid email or password');
+  } else {
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (context) => const HomeShell(),
+      ),
+    );
+  }
+}
+
+void showMessage(String message) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    SnackBar(content: Text(message)),
+  );
+}
+
   final Color navy = const Color(0xFF142B4A);
   final Color blue = const Color(0xFF2463D3);
 
@@ -207,24 +234,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 55,
 
                 child: ElevatedButton(
-                  onPressed: () {
-                    if (emailController.text.isNotEmpty &&
-                        passwordController.text.isNotEmpty) {
-
-                      Navigator.pushReplacement(
-                        context,
-                        MaterialPageRoute(builder: (context) => const HomeShell()),
-                        
-                      );
-
-                    } else {
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter email and password'),
-                        ),
-                      );
-                    }
-                  },
+                  onPressed: login,
 
                   style: ElevatedButton.styleFrom(
                     backgroundColor: blue,
